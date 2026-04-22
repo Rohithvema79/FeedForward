@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --ff-green: #1D9E75;
+  --ff-green-light: #E1F5EE;
+  --ff-green-dark: #085041;
+  --ff-amber: #EF9F27;
+  --ff-amber-light: #FAEEDA;
+  --ff-amber-dark: #854F0B;
+  --ff-coral: #D85A30;
+  --ff-coral-light: #FAECE7;
+  --ff-coral-dark: #993C1D;
+  --ff-blue: #378ADD;
+  --ff-blue-light: #E6F1FB;
+  --ff-blue-dark: #0C447C;
+  --ff-gray: #888780;
+  --ff-gray-light: #F1EFE8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #f8f8f6;
+  background-image: url('/forest_background.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+  color: #1a1a18;
+}
+
+h1, h2, h3, h4, .font-display { font-family: 'Syne', sans-serif; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: #d3d1c7; border-radius: 4px; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.animate-slide-up { animation: slideUp 0.35s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.25s ease forwards; }
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+.urgency-bar { height: 3px; border-radius: 2px; background: #e8e8e4; overflow: hidden; }
+
+.card-hover { transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s; }
+.card-hover:hover {
+  box-shadow: 0 4px 20px rgba(29, 158, 117, 0.08);
+  border-color: #9FE1CB !important;
+  transform: translateY(-1px);
+}
+
+.stagger-children > * { animation: slideUp 0.35s ease forwards; opacity: 0; }
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.12s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.19s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.26s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.33s; }
